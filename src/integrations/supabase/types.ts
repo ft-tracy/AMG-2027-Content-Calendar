@@ -354,6 +354,38 @@ export type Database = {
           },
         ]
       }
+      task_approvals: {
+        Row: {
+          approval_role: Database["public"]["Enums"]["app_role"]
+          approved_at: string
+          approver_id: string
+          content_version: number
+          task_id: string
+        }
+        Insert: {
+          approval_role: Database["public"]["Enums"]["app_role"]
+          approved_at?: string
+          approver_id: string
+          content_version: number
+          task_id: string
+        }
+        Update: {
+          approval_role?: Database["public"]["Enums"]["app_role"]
+          approved_at?: string
+          approver_id?: string
+          content_version?: number
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_approvals_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       task_files: {
         Row: {
           created_at: string
@@ -403,6 +435,7 @@ export type Database = {
           caption: string | null
           completed: boolean
           content_type: string
+          content_version: number
           created_at: string
           created_by: string
           description: string | null
@@ -422,6 +455,7 @@ export type Database = {
           caption?: string | null
           completed?: boolean
           content_type?: string
+          content_version?: number
           created_at?: string
           created_by?: string
           description?: string | null
@@ -441,6 +475,7 @@ export type Database = {
           caption?: string | null
           completed?: boolean
           content_type?: string
+          content_version?: number
           created_at?: string
           created_by?: string
           description?: string | null
@@ -478,6 +513,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_task_content: {
+        Args: {
+          _approval_role: Database["public"]["Enums"]["app_role"]
+          _task_id: string
+        }
+        Returns: Json
+      }
       generate_due_task_notifications: { Args: never; Returns: number }
       has_role: {
         Args: {
@@ -488,6 +530,7 @@ export type Database = {
       }
       is_approver: { Args: { _user_id: string }; Returns: boolean }
       is_company_google_user: { Args: { _user_id: string }; Returns: boolean }
+      is_task_content_approver: { Args: { _user_id: string }; Returns: boolean }
       is_team_member: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {

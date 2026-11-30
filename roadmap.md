@@ -1,5 +1,6 @@
 # AMG feature work
 
+- [ ] Add version-bound Manager and Director approvals, secure audit history, and database enforcement.
 - [x] Enforce company-domain signup/email changes, verified Google access, and deferred verified-account provisioning; no real sign-in has been verified.
 - [ ] Finish primary-admin protection and safe admin user removal.
 - [ ] Verify a real @amgrealtors.com Google sign-in.
