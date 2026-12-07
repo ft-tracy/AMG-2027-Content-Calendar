@@ -1,0 +1,1 @@
+REVOKE ALL PRIVILEGES ON TABLE public.support_requests FROM PUBLIC, anon;
