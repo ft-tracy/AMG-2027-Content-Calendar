@@ -20,6 +20,7 @@ export type Database = {
           task_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           google_event_id: string
           task_id: string
@@ -58,6 +59,7 @@ export type Database = {
           uid: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           attendee_ids?: string[]
           completed?: boolean
@@ -102,6 +104,7 @@ export type Database = {
           token_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -134,6 +137,7 @@ export type Database = {
           id: string
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string
           body: string
@@ -174,6 +178,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assignee_ids?: string[]
           completed?: boolean
@@ -224,6 +229,7 @@ export type Database = {
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           key_message?: string | null
           month_start: string
@@ -256,6 +262,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_key: string
@@ -304,6 +311,7 @@ export type Database = {
           id: string
           job_title: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -330,6 +338,7 @@ export type Database = {
           p256dh: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auth_secret: string
           created_at?: string
@@ -362,6 +371,7 @@ export type Database = {
           content_version: number
           task_id: string
         }
+        ComputedFields: never
         Insert: {
           approval_role: Database["public"]["Enums"]["app_role"]
           approved_at?: string
@@ -397,6 +407,7 @@ export type Database = {
           uploaded_by: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -443,11 +454,13 @@ export type Database = {
           hashtags: string | null
           id: string
           platforms: string[]
+          posted_to: string[]
           reminder_minutes: number
           status: Database["public"]["Enums"]["task_status"]
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -463,6 +476,7 @@ export type Database = {
           hashtags?: string | null
           id?: string
           platforms?: string[]
+          posted_to?: string[]
           reminder_minutes?: number
           status?: Database["public"]["Enums"]["task_status"]
           title: string
@@ -483,6 +497,7 @@ export type Database = {
           hashtags?: string | null
           id?: string
           platforms?: string[]
+          posted_to?: string[]
           reminder_minutes?: number
           status?: Database["public"]["Enums"]["task_status"]
           title?: string
@@ -496,6 +511,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -520,7 +536,10 @@ export type Database = {
         }
         Returns: Json
       }
-      generate_due_task_notifications: { Args: never; Returns: number }
+      generate_due_task_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

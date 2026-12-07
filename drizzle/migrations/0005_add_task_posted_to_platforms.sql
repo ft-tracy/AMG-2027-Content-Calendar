@@ -1,0 +1,1 @@
+ALTER TABLE public.tasks ADD COLUMN IF NOT EXISTS posted_to text[] NOT NULL DEFAULT '{}';
